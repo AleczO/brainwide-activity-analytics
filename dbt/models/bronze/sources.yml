@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    description: "Raw IBL Brain-Wide Map tables loaded incrementally from Parquet staging files."
+    tables:
+      - name: sessions
+        description: "Release catalog of all 480 IBL sessions."
+      - name: probes
+        description: "Release catalog of all 699 spike-sorted Neuropixels probes."
+      - name: trials
+        description: "Raw per-trial behavioral records."
+      - name: units
+        description: "Raw spike-sorted units with IBL quality metrics and Allen/Beryl/Cosmos regions."
+      - name: download_log
+        description: "Audit log of incremental extraction attempts."

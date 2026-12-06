@@ -1,0 +1,8 @@
+bwm_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('BWM_WAREHOUSE_PATH', 'data/warehouse.duckdb') }}"
+      schema: silver
+      threads: 4

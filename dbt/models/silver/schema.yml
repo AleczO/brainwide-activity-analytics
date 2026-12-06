@@ -1,0 +1,154 @@
+version: 2
+
+models:
+  - name: silver_sessions
+    description: "Cleansed IBL sessions eligible for analysis (with trials, sorted probes, and no CRITICAL wheel QC)."
+    columns:
+      - name: session_id
+        tests:
+          - not_null
+          - unique
+      - name: lab_name
+        tests:
+          - not_null
+      - name: subject_id
+        tests:
+          - not_null
+      - name: session_date
+        tests:
+          - not_null
+      - name: n_probes
+        tests:
+          - not_null
+
+  - name: quarantine_sessions
+    description: "Sessions quarantined due to missing trials, missing probes, or CRITICAL wheel QC."
+    columns:
+      - name: session_id
+        tests:
+          - not_null
+          - unique
+      - name: quarantine_reason
+        tests:
+          - not_null
+
+  - name: silver_probes
+    description: "Cleansed Neuropixels probes catalog."
+    columns:
+      - name: probe_id
+        tests:
+          - not_null
+          - unique
+      - name: session_id
+        tests:
+          - not_null
+      - name: spike_sorting_revision
+        tests:
+          - not_null
+
+  - name: silver_trials
+    description: "Cleansed and standardized behavioral trials passing all domain and temporal consistency gates."
+    columns:
+      - name: trial_key
+        tests:
+          - not_null
+          - unique
+      - name: session_id
+        tests:
+          - not_null
+      - name: trial_id
+        tests:
+          - not_null
+      - name: stim_side
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["left", "right"]
+      - name: contrast
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0.0, 0.0625, 0.125, 0.25, 1.0]
+                quote: false
+      - name: probability_left
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0.2, 0.5, 0.8]
+                quote: false
+      - name: choice_code
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [-1, 0, 1]
+                quote: false
+      - name: feedback_code
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [-1, 1]
+                quote: false
+      - name: outcome
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["correct", "incorrect"]
+
+  - name: quarantine_trials
+    description: "Trials quarantined due to domain or temporal consistency violations."
+    columns:
+      - name: trial_key
+        tests:
+          - not_null
+          - unique
+      - name: quarantine_reason
+        tests:
+          - not_null
+
+  - name: silver_units
+    description: "Cleansed spike-sorted units (all quality labels retained with explicit quality and region flags)."
+    columns:
+      - name: unit_id
+        tests:
+          - not_null
+          - unique
+      - name: probe_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('silver_probes')
+                field: probe_id
+      - name: region_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('silver_regions')
+                field: region_id
+      - name: quality_label
+        tests:
+          - not_null
+      - name: is_good_unit
+        tests:
+          - not_null
+
+  - name: silver_regions
+    description: "Conformed master data table of Allen CCF brain regions with Beryl and Cosmos parcellations."
+    columns:
+      - name: region_id
+        tests:
+          - not_null
+          - unique
+      - name: region_acronym
+        tests:
+          - not_null
+      - name: region_name
+        tests:
+          - not_null

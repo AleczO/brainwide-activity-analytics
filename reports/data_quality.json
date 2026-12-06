@@ -1,0 +1,3608 @@
+{
+  "generated": "2026-12-06T14:40:53",
+  "catalog_summary": {
+    "sessions": 480,
+    "labs": 12,
+    "subjects": 143,
+    "probes": 699,
+    "date_min": "2019-11-26",
+    "date_max": "2023-10-20",
+    "total_size_tb": 42.72
+  },
+  "catalog_anomalies": [
+    {
+      "check": "sessions without trials table",
+      "count": 21,
+      "of": 480,
+      "pct": 4.38
+    },
+    {
+      "check": "sessions without spike-sorted probe",
+      "count": 21,
+      "of": 480,
+      "pct": 4.38
+    },
+    {
+      "check": "sessions with CRITICAL-QC datasets",
+      "count": 62,
+      "of": 480,
+      "pct": 12.92
+    },
+    {
+      "check": "sessions with files flagged as missing",
+      "count": 0,
+      "of": 480,
+      "pct": 0.0
+    },
+    {
+      "check": "probes without clusters.metrics",
+      "count": 0,
+      "of": 699,
+      "pct": 0.0
+    },
+    {
+      "check": "probes without spikes",
+      "count": 0,
+      "of": 699,
+      "pct": 0.0
+    },
+    {
+      "check": "probes without electrodeSites (no histology)",
+      "count": 0,
+      "of": 699,
+      "pct": 0.0
+    },
+    {
+      "check": "probes with >1 spike-sorting revision",
+      "count": 109,
+      "of": 699,
+      "pct": 15.59
+    }
+  ],
+  "per_lab": [
+    {
+      "lab": "hausserlab",
+      "sessions": 62,
+      "subjects": 11,
+      "probes": 65,
+      "no_trials": 0
+    },
+    {
+      "lab": "churchlandlab_ucla",
+      "sessions": 52,
+      "subjects": 23,
+      "probes": 51,
+      "no_trials": 11
+    },
+    {
+      "lab": "danlab",
+      "sessions": 47,
+      "subjects": 9,
+      "probes": 70,
+      "no_trials": 1
+    },
+    {
+      "lab": "mainenlab",
+      "sessions": 45,
+      "subjects": 19,
+      "probes": 66,
+      "no_trials": 1
+    },
+    {
+      "lab": "angelakilab",
+      "sessions": 44,
+      "subjects": 13,
+      "probes": 73,
+      "no_trials": 3
+    },
+    {
+      "lab": "cortexlab",
+      "sessions": 42,
+      "subjects": 17,
+      "probes": 77,
+      "no_trials": 0
+    },
+    {
+      "lab": "churchlandlab",
+      "sessions": 38,
+      "subjects": 11,
+      "probes": 60,
+      "no_trials": 2
+    },
+    {
+      "lab": "zadorlab",
+      "sessions": 38,
+      "subjects": 8,
+      "probes": 66,
+      "no_trials": 1
+    },
+    {
+      "lab": "wittenlab",
+      "sessions": 38,
+      "subjects": 10,
+      "probes": 51,
+      "no_trials": 1
+    },
+    {
+      "lab": "steinmetzlab",
+      "sessions": 32,
+      "subjects": 10,
+      "probes": 49,
+      "no_trials": 1
+    },
+    {
+      "lab": "mrsicflogellab",
+      "sessions": 25,
+      "subjects": 7,
+      "probes": 44,
+      "no_trials": 0
+    },
+    {
+      "lab": "hoferlab",
+      "sessions": 17,
+      "subjects": 5,
+      "probes": 27,
+      "no_trials": 0
+    }
+  ],
+  "revisions": [
+    {
+      "revision": "2024-05-06",
+      "probes": 699
+    }
+  ],
+  "download_status": [
+    {
+      "kind": "clusters",
+      "status": "ok",
+      "items": 19
+    },
+    {
+      "kind": "spikes",
+      "status": "ok",
+      "items": 1
+    },
+    {
+      "kind": "trials",
+      "status": "ok",
+      "items": 13
+    }
+  ],
+  "download_failures": [],
+  "trials_summary": {
+    "sessions": 13,
+    "trials": 8241
+  },
+  "trials_profile": [
+    {
+      "column": "goCueTrigger_times",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 8241,
+      "inf": 0,
+      "mean": null,
+      "std": null,
+      "min": 9.4369952009,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 5762.1165816915
+    },
+    {
+      "column": "quiescencePeriod",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 3795,
+      "inf": 0,
+      "mean": 0.5283826388,
+      "std": 0.0838576302,
+      "min": 0.4000062532,
+      "25%": 0.4549863558,
+      "50%": 0.5189175917,
+      "75%": 0.5961860626,
+      "max": 0.6998573778
+    },
+    {
+      "column": "stimOffTrigger_times",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 8241,
+      "inf": 0,
+      "mean": null,
+      "std": null,
+      "min": 10.7574954037,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 5802.5031784403
+    },
+    {
+      "column": "stimOff_times",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 8241,
+      "inf": 0,
+      "mean": null,
+      "std": null,
+      "min": 10.83201669,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 5802.5662995969
+    },
+    {
+      "column": "stimOnTrigger_times",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 8241,
+      "inf": 0,
+      "mean": null,
+      "std": null,
+      "min": 9.3368951855,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 5762.0571808138
+    },
+    {
+      "column": "goCue_times",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 22,
+      "missing_pct": 0.27,
+      "unique": 8219,
+      "inf": 0,
+      "mean": null,
+      "std": null,
+      "min": 9.43755615,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 5762.1174776528
+    },
+    {
+      "column": "response_times",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 8241,
+      "inf": 0,
+      "mean": null,
+      "std": null,
+      "min": 9.7573952501,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 5800.5030488865
+    },
+    {
+      "column": "choice",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 3,
+      "inf": 0,
+      "mean": 0.0023055454,
+      "std": 0.995557864,
+      "min": -1.0,
+      "25%": -1.0,
+      "50%": 0.0,
+      "75%": 1.0,
+      "max": 1.0
+    },
+    {
+      "column": "stimOn_times",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 8241,
+      "inf": 0,
+      "mean": null,
+      "std": null,
+      "min": 9.53208003,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 5762.1164444134
+    },
+    {
+      "column": "contrastLeft",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 4149,
+      "missing_pct": 50.35,
+      "unique": 5,
+      "inf": 0,
+      "mean": 0.3208852639,
+      "std": 0.3703953009,
+      "min": 0.0,
+      "25%": 0.0625,
+      "50%": 0.125,
+      "75%": 0.25,
+      "max": 1.0
+    },
+    {
+      "column": "contrastRight",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 4092,
+      "missing_pct": 49.65,
+      "unique": 5,
+      "inf": 0,
+      "mean": 0.3144131116,
+      "std": 0.3722186621,
+      "min": 0.0,
+      "25%": 0.0625,
+      "50%": 0.125,
+      "75%": 0.25,
+      "max": 1.0
+    },
+    {
+      "column": "probabilityLeft",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 3,
+      "inf": 0,
+      "mean": 0.4937750273,
+      "std": 0.2778363567,
+      "min": 0.2,
+      "25%": 0.2,
+      "50%": 0.5,
+      "75%": 0.8,
+      "max": 0.8
+    },
+    {
+      "column": "feedback_times",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 2,
+      "missing_pct": 0.02,
+      "unique": 8239,
+      "inf": 0,
+      "mean": null,
+      "std": null,
+      "min": 9.75749082,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 5800.5038204737
+    },
+    {
+      "column": "feedbackType",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 2,
+      "inf": 0,
+      "mean": 0.6143671884,
+      "std": 0.7890681278,
+      "min": -1.0,
+      "25%": 1.0,
+      "50%": 1.0,
+      "75%": 1.0,
+      "max": 1.0
+    },
+    {
+      "column": "rewardVolume",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 2,
+      "inf": 0,
+      "mean": 1.2107753913,
+      "std": 0.5918010958,
+      "min": 0.0,
+      "25%": 1.5,
+      "50%": 1.5,
+      "75%": 1.5,
+      "max": 1.5
+    },
+    {
+      "column": "firstMovement_times",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 89,
+      "missing_pct": 1.08,
+      "unique": 8152,
+      "inf": 0,
+      "mean": null,
+      "std": null,
+      "min": 9.58364234,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 5800.0147579342
+    },
+    {
+      "column": "interval_start",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 8241,
+      "inf": 0,
+      "mean": null,
+      "std": null,
+      "min": 8.71489509,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 5761.4484718195
+    },
+    {
+      "column": "interval_end",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 8241,
+      "inf": 0,
+      "mean": null,
+      "std": null,
+      "min": 11.332097492,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 5803.0663887622
+    },
+    {
+      "column": "trial_duration",
+      "dtype": "float64",
+      "n": 8241,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 8240,
+      "inf": 0,
+      "mean": 4.9553299978,
+      "std": 7.3956859851,
+      "min": 2.1055286123,
+      "25%": 2.5295382117,
+      "50%": 3.0772360255,
+      "75%": 4.2136321843,
+      "max": 67.459200914
+    }
+  ],
+  "trials_anomalies": [
+    {
+      "check": "missing_firstMovement",
+      "count": 89,
+      "of": 8241,
+      "pct": 1.08,
+      "sessions_affected": 12,
+      "sessions": 13
+    },
+    {
+      "check": "missing_any_event",
+      "count": 89,
+      "of": 8241,
+      "pct": 1.08,
+      "sessions_affected": 12,
+      "sessions": 13
+    },
+    {
+      "check": "contrast_both_nan",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "contrast_both_set",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "contrast_out_of_domain",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "choice_out_of_domain",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "feedbackType_out_of_domain",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "probabilityLeft_out_of_domain",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "reward_feedback_mismatch",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "no_go_but_correct",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "order_stimOn>response",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "order_firstMovement>response",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "order_response>feedback",
+      "count": 1,
+      "of": 8241,
+      "pct": 0.01,
+      "sessions_affected": 1,
+      "sessions": 13
+    },
+    {
+      "check": "order_feedback>stimOff",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "stimOn_before_trigger",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "goCue_before_trigger",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "stimOff_before_trigger",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "event_outside_interval",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "overlaps_next_trial",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "non_positive_duration",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "duplicate_trial_id",
+      "count": 0,
+      "of": 8241,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    }
+  ],
+  "trials_by_session": [
+    {
+      "eid": "3f859b5c-e73a-4044-b49e-34bb81e96715",
+      "lab": "cortexlab",
+      "subject": "KS094",
+      "date": 1655424000000,
+      "n_trials": 490,
+      "duration_min": 47.5,
+      "missing_firstMovement_pct": 0.2,
+      "missing_any_event_pct": 0.2,
+      "contrast_both_nan_pct": 0.0,
+      "contrast_both_set_pct": 0.0,
+      "contrast_out_of_domain_pct": 0.0,
+      "choice_out_of_domain_pct": 0.0,
+      "feedbackType_out_of_domain_pct": 0.0,
+      "probabilityLeft_out_of_domain_pct": 0.0,
+      "reward_feedback_mismatch_pct": 0.0,
+      "no_go_but_correct_pct": 0.0,
+      "order_stimOn>response_pct": 0.0,
+      "order_firstMovement>response_pct": 0.0,
+      "order_response>feedback_pct": 0.0,
+      "order_feedback>stimOff_pct": 0.0,
+      "stimOn_before_trigger_pct": 0.0,
+      "goCue_before_trigger_pct": 0.0,
+      "stimOff_before_trigger_pct": 0.0,
+      "event_outside_interval_pct": 0.0,
+      "overlaps_next_trial_pct": 0.0,
+      "non_positive_duration_pct": 0.0,
+      "duplicate_trial_id_pct": 0.0
+    },
+    {
+      "eid": "46794e05-3f6a-4d35-afb3-9165091a5a74",
+      "lab": "churchlandlab",
+      "subject": "CSHL045",
+      "date": 1582761600000,
+      "n_trials": 807,
+      "duration_min": 66.4,
+      "missing_firstMovement_pct": 0.0,
+      "missing_any_event_pct": 0.0,
+      "contrast_both_nan_pct": 0.0,
+      "contrast_both_set_pct": 0.0,
+      "contrast_out_of_domain_pct": 0.0,
+      "choice_out_of_domain_pct": 0.0,
+      "feedbackType_out_of_domain_pct": 0.0,
+      "probabilityLeft_out_of_domain_pct": 0.0,
+      "reward_feedback_mismatch_pct": 0.0,
+      "no_go_but_correct_pct": 0.0,
+      "order_stimOn>response_pct": 0.0,
+      "order_firstMovement>response_pct": 0.0,
+      "order_response>feedback_pct": 0.0,
+      "order_feedback>stimOff_pct": 0.0,
+      "stimOn_before_trigger_pct": 0.0,
+      "goCue_before_trigger_pct": 0.0,
+      "stimOff_before_trigger_pct": 0.0,
+      "event_outside_interval_pct": 0.0,
+      "overlaps_next_trial_pct": 0.0,
+      "non_positive_duration_pct": 0.0,
+      "duplicate_trial_id_pct": 0.0
+    },
+    {
+      "eid": "5b49aca6-a6f4-4075-931a-617ad64c219c",
+      "lab": "steinmetzlab",
+      "subject": "NR_0020",
+      "date": 1652140800000,
+      "n_trials": 773,
+      "duration_min": 54.7,
+      "missing_firstMovement_pct": 0.26,
+      "missing_any_event_pct": 0.26,
+      "contrast_both_nan_pct": 0.0,
+      "contrast_both_set_pct": 0.0,
+      "contrast_out_of_domain_pct": 0.0,
+      "choice_out_of_domain_pct": 0.0,
+      "feedbackType_out_of_domain_pct": 0.0,
+      "probabilityLeft_out_of_domain_pct": 0.0,
+      "reward_feedback_mismatch_pct": 0.0,
+      "no_go_but_correct_pct": 0.0,
+      "order_stimOn>response_pct": 0.0,
+      "order_firstMovement>response_pct": 0.0,
+      "order_response>feedback_pct": 0.0,
+      "order_feedback>stimOff_pct": 0.0,
+      "stimOn_before_trigger_pct": 0.0,
+      "goCue_before_trigger_pct": 0.0,
+      "stimOff_before_trigger_pct": 0.0,
+      "event_outside_interval_pct": 0.0,
+      "overlaps_next_trial_pct": 0.0,
+      "non_positive_duration_pct": 0.0,
+      "duplicate_trial_id_pct": 0.0
+    },
+    {
+      "eid": "72cb5550-43b4-4ef0-add5-e4adfdfb5e02",
+      "lab": "mainenlab",
+      "subject": "ZFM-02369",
+      "date": 1621382400000,
+      "n_trials": 733,
+      "duration_min": 81.1,
+      "missing_firstMovement_pct": 0.68,
+      "missing_any_event_pct": 0.68,
+      "contrast_both_nan_pct": 0.0,
+      "contrast_both_set_pct": 0.0,
+      "contrast_out_of_domain_pct": 0.0,
+      "choice_out_of_domain_pct": 0.0,
+      "feedbackType_out_of_domain_pct": 0.0,
+      "probabilityLeft_out_of_domain_pct": 0.0,
+      "reward_feedback_mismatch_pct": 0.0,
+      "no_go_but_correct_pct": 0.0,
+      "order_stimOn>response_pct": 0.0,
+      "order_firstMovement>response_pct": 0.0,
+      "order_response>feedback_pct": 0.0,
+      "order_feedback>stimOff_pct": 0.0,
+      "stimOn_before_trigger_pct": 0.0,
+      "goCue_before_trigger_pct": 0.0,
+      "stimOff_before_trigger_pct": 0.0,
+      "event_outside_interval_pct": 0.0,
+      "overlaps_next_trial_pct": 0.0,
+      "non_positive_duration_pct": 0.0,
+      "duplicate_trial_id_pct": 0.0
+    },
+    {
+      "eid": "75b6b132-d998-4fba-8482-961418ac957d",
+      "lab": "mrsicflogellab",
+      "subject": "SWC_053",
+      "date": 1605052800000,
+      "n_trials": 471,
+      "duration_min": 53.9,
+      "missing_firstMovement_pct": 2.97,
+      "missing_any_event_pct": 2.97,
+      "contrast_both_nan_pct": 0.0,
+      "contrast_both_set_pct": 0.0,
+      "contrast_out_of_domain_pct": 0.0,
+      "choice_out_of_domain_pct": 0.0,
+      "feedbackType_out_of_domain_pct": 0.0,
+      "probabilityLeft_out_of_domain_pct": 0.0,
+      "reward_feedback_mismatch_pct": 0.0,
+      "no_go_but_correct_pct": 0.0,
+      "order_stimOn>response_pct": 0.0,
+      "order_firstMovement>response_pct": 0.0,
+      "order_response>feedback_pct": 0.0,
+      "order_feedback>stimOff_pct": 0.0,
+      "stimOn_before_trigger_pct": 0.0,
+      "goCue_before_trigger_pct": 0.0,
+      "stimOff_before_trigger_pct": 0.0,
+      "event_outside_interval_pct": 0.0,
+      "overlaps_next_trial_pct": 0.0,
+      "non_positive_duration_pct": 0.0,
+      "duplicate_trial_id_pct": 0.0
+    },
+    {
+      "eid": "7bee9f09-a238-42cf-b499-f51f765c6ded",
+      "lab": "danlab",
+      "subject": "DY_011",
+      "date": 1580428800000,
+      "n_trials": 449,
+      "duration_min": 37.3,
+      "missing_firstMovement_pct": 5.57,
+      "missing_any_event_pct": 5.57,
+      "contrast_both_nan_pct": 0.0,
+      "contrast_both_set_pct": 0.0,
+      "contrast_out_of_domain_pct": 0.0,
+      "choice_out_of_domain_pct": 0.0,
+      "feedbackType_out_of_domain_pct": 0.0,
+      "probabilityLeft_out_of_domain_pct": 0.0,
+      "reward_feedback_mismatch_pct": 0.0,
+      "no_go_but_correct_pct": 0.0,
+      "order_stimOn>response_pct": 0.0,
+      "order_firstMovement>response_pct": 0.0,
+      "order_response>feedback_pct": 0.22,
+      "order_feedback>stimOff_pct": 0.0,
+      "stimOn_before_trigger_pct": 0.0,
+      "goCue_before_trigger_pct": 0.0,
+      "stimOff_before_trigger_pct": 0.0,
+      "event_outside_interval_pct": 0.0,
+      "overlaps_next_trial_pct": 0.0,
+      "non_positive_duration_pct": 0.0,
+      "duplicate_trial_id_pct": 0.0
+    },
+    {
+      "eid": "88d24c31-52e4-49cc-9f32-6adbeb9eba87",
+      "lab": "hoferlab",
+      "subject": "SWC_043",
+      "date": 1600473600000,
+      "n_trials": 547,
+      "duration_min": 50.9,
+      "missing_firstMovement_pct": 0.18,
+      "missing_any_event_pct": 0.18,
+      "contrast_both_nan_pct": 0.0,
+      "contrast_both_set_pct": 0.0,
+      "contrast_out_of_domain_pct": 0.0,
+      "choice_out_of_domain_pct": 0.0,
+      "feedbackType_out_of_domain_pct": 0.0,
+      "probabilityLeft_out_of_domain_pct": 0.0,
+      "reward_feedback_mismatch_pct": 0.0,
+      "no_go_but_correct_pct": 0.0,
+      "order_stimOn>response_pct": 0.0,
+      "order_firstMovement>response_pct": 0.0,
+      "order_response>feedback_pct": 0.0,
+      "order_feedback>stimOff_pct": 0.0,
+      "stimOn_before_trigger_pct": 0.0,
+      "goCue_before_trigger_pct": 0.0,
+      "stimOff_before_trigger_pct": 0.0,
+      "event_outside_interval_pct": 0.0,
+      "overlaps_next_trial_pct": 0.0,
+      "non_positive_duration_pct": 0.0,
+      "duplicate_trial_id_pct": 0.0
+    },
+    {
+      "eid": "91bac580-76ed-41ab-ac07-89051f8d7f6e",
+      "lab": "churchlandlab_ucla",
+      "subject": "UCLA044",
+      "date": 1649894400000,
+      "n_trials": 699,
+      "duration_min": 61.6,
+      "missing_firstMovement_pct": 0.29,
+      "missing_any_event_pct": 0.29,
+      "contrast_both_nan_pct": 0.0,
+      "contrast_both_set_pct": 0.0,
+      "contrast_out_of_domain_pct": 0.0,
+      "choice_out_of_domain_pct": 0.0,
+      "feedbackType_out_of_domain_pct": 0.0,
+      "probabilityLeft_out_of_domain_pct": 0.0,
+      "reward_feedback_mismatch_pct": 0.0,
+      "no_go_but_correct_pct": 0.0,
+      "order_stimOn>response_pct": 0.0,
+      "order_firstMovement>response_pct": 0.0,
+      "order_response>feedback_pct": 0.0,
+      "order_feedback>stimOff_pct": 0.0,
+      "stimOn_before_trigger_pct": 0.0,
+      "goCue_before_trigger_pct": 0.0,
+      "stimOff_before_trigger_pct": 0.0,
+      "event_outside_interval_pct": 0.0,
+      "overlaps_next_trial_pct": 0.0,
+      "non_positive_duration_pct": 0.0,
+      "duplicate_trial_id_pct": 0.0
+    },
+    {
+      "eid": "a405053a-eb13-4aa4-850c-5a337e5dc7fd",
+      "lab": "angelakilab",
+      "subject": "NYU-48",
+      "date": 1624924800000,
+      "n_trials": 615,
+      "duration_min": 49.0,
+      "missing_firstMovement_pct": 1.14,
+      "missing_any_event_pct": 1.14,
+      "contrast_both_nan_pct": 0.0,
+      "contrast_both_set_pct": 0.0,
+      "contrast_out_of_domain_pct": 0.0,
+      "choice_out_of_domain_pct": 0.0,
+      "feedbackType_out_of_domain_pct": 0.0,
+      "probabilityLeft_out_of_domain_pct": 0.0,
+      "reward_feedback_mismatch_pct": 0.0,
+      "no_go_but_correct_pct": 0.0,
+      "order_stimOn>response_pct": 0.0,
+      "order_firstMovement>response_pct": 0.0,
+      "order_response>feedback_pct": 0.0,
+      "order_feedback>stimOff_pct": 0.0,
+      "stimOn_before_trigger_pct": 0.0,
+      "goCue_before_trigger_pct": 0.0,
+      "stimOff_before_trigger_pct": 0.0,
+      "event_outside_interval_pct": 0.0,
+      "overlaps_next_trial_pct": 0.0,
+      "non_positive_duration_pct": 0.0,
+      "duplicate_trial_id_pct": 0.0
+    },
+    {
+      "eid": "a82800ce-f4e3-4464-9b80-4c3d6fade333",
+      "lab": "zadorlab",
+      "subject": "CSH_ZAD_022",
+      "date": 1590278400000,
+      "n_trials": 672,
+      "duration_min": 64.6,
+      "missing_firstMovement_pct": 0.15,
+      "missing_any_event_pct": 0.15,
+      "contrast_both_nan_pct": 0.0,
+      "contrast_both_set_pct": 0.0,
+      "contrast_out_of_domain_pct": 0.0,
+      "choice_out_of_domain_pct": 0.0,
+      "feedbackType_out_of_domain_pct": 0.0,
+      "probabilityLeft_out_of_domain_pct": 0.0,
+      "reward_feedback_mismatch_pct": 0.0,
+      "no_go_but_correct_pct": 0.0,
+      "order_stimOn>response_pct": 0.0,
+      "order_firstMovement>response_pct": 0.0,
+      "order_response>feedback_pct": 0.0,
+      "order_feedback>stimOff_pct": 0.0,
+      "stimOn_before_trigger_pct": 0.0,
+      "goCue_before_trigger_pct": 0.0,
+      "stimOff_before_trigger_pct": 0.0,
+      "event_outside_interval_pct": 0.0,
+      "overlaps_next_trial_pct": 0.0,
+      "non_positive_duration_pct": 0.0,
+      "duplicate_trial_id_pct": 0.0
+    },
+    {
+      "eid": "a9138924-4395-4981-83d1-530f6ff7c8fc",
+      "lab": "wittenlab",
+      "subject": "ibl_witten_26",
+      "date": 1611792000000,
+      "n_trials": 884,
+      "duration_min": 74.1,
+      "missing_firstMovement_pct": 0.79,
+      "missing_any_event_pct": 0.79,
+      "contrast_both_nan_pct": 0.0,
+      "contrast_both_set_pct": 0.0,
+      "contrast_out_of_domain_pct": 0.0,
+      "choice_out_of_domain_pct": 0.0,
+      "feedbackType_out_of_domain_pct": 0.0,
+      "probabilityLeft_out_of_domain_pct": 0.0,
+      "reward_feedback_mismatch_pct": 0.0,
+      "no_go_but_correct_pct": 0.0,
+      "order_stimOn>response_pct": 0.0,
+      "order_firstMovement>response_pct": 0.0,
+      "order_response>feedback_pct": 0.0,
+      "order_feedback>stimOff_pct": 0.0,
+      "stimOn_before_trigger_pct": 0.0,
+      "goCue_before_trigger_pct": 0.0,
+      "stimOff_before_trigger_pct": 0.0,
+      "event_outside_interval_pct": 0.0,
+      "overlaps_next_trial_pct": 0.0,
+      "non_positive_duration_pct": 0.0,
+      "duplicate_trial_id_pct": 0.0
+    },
+    {
+      "eid": "c16d3557-b2c1-4545-93d0-112ac0915d93",
+      "lab": "hausserlab",
+      "subject": "PL030",
+      "date": 1663286400000,
+      "n_trials": 532,
+      "duration_min": 49.0,
+      "missing_firstMovement_pct": 0.19,
+      "missing_any_event_pct": 0.19,
+      "contrast_both_nan_pct": 0.0,
+      "contrast_both_set_pct": 0.0,
+      "contrast_out_of_domain_pct": 0.0,
+      "choice_out_of_domain_pct": 0.0,
+      "feedbackType_out_of_domain_pct": 0.0,
+      "probabilityLeft_out_of_domain_pct": 0.0,
+      "reward_feedback_mismatch_pct": 0.0,
+      "no_go_but_correct_pct": 0.0,
+      "order_stimOn>response_pct": 0.0,
+      "order_firstMovement>response_pct": 0.0,
+      "order_response>feedback_pct": 0.0,
+      "order_feedback>stimOff_pct": 0.0,
+      "stimOn_before_trigger_pct": 0.0,
+      "goCue_before_trigger_pct": 0.0,
+      "stimOff_before_trigger_pct": 0.0,
+      "event_outside_interval_pct": 0.0,
+      "overlaps_next_trial_pct": 0.0,
+      "non_positive_duration_pct": 0.0,
+      "duplicate_trial_id_pct": 0.0
+    },
+    {
+      "eid": "ebce500b-c530-47de-8cb1-963c552703ea",
+      "lab": "churchlandlab_ucla",
+      "subject": "MFD_09",
+      "date": 1697673600000,
+      "n_trials": 569,
+      "duration_min": 96.7,
+      "missing_firstMovement_pct": 4.04,
+      "missing_any_event_pct": 4.04,
+      "contrast_both_nan_pct": 0.0,
+      "contrast_both_set_pct": 0.0,
+      "contrast_out_of_domain_pct": 0.0,
+      "choice_out_of_domain_pct": 0.0,
+      "feedbackType_out_of_domain_pct": 0.0,
+      "probabilityLeft_out_of_domain_pct": 0.0,
+      "reward_feedback_mismatch_pct": 0.0,
+      "no_go_but_correct_pct": 0.0,
+      "order_stimOn>response_pct": 0.0,
+      "order_firstMovement>response_pct": 0.0,
+      "order_response>feedback_pct": 0.0,
+      "order_feedback>stimOff_pct": 0.0,
+      "stimOn_before_trigger_pct": 0.0,
+      "goCue_before_trigger_pct": 0.0,
+      "stimOff_before_trigger_pct": 0.0,
+      "event_outside_interval_pct": 0.0,
+      "overlaps_next_trial_pct": 0.0,
+      "non_positive_duration_pct": 0.0,
+      "duplicate_trial_id_pct": 0.0
+    }
+  ],
+  "trials_categorical": [
+    {
+      "field": "choice",
+      "value": "-1.0",
+      "trials": 4074,
+      "pct": 49.44
+    },
+    {
+      "field": "choice",
+      "value": "0.0",
+      "trials": 74,
+      "pct": 0.9
+    },
+    {
+      "field": "choice",
+      "value": "1.0",
+      "trials": 4093,
+      "pct": 49.67
+    },
+    {
+      "field": "feedbackType",
+      "value": "-1.0",
+      "trials": 1589,
+      "pct": 19.28
+    },
+    {
+      "field": "feedbackType",
+      "value": "1.0",
+      "trials": 6652,
+      "pct": 80.72
+    },
+    {
+      "field": "probabilityLeft",
+      "value": "0.2",
+      "trials": 3621,
+      "pct": 43.94
+    },
+    {
+      "field": "probabilityLeft",
+      "value": "0.5",
+      "trials": 1170,
+      "pct": 14.2
+    },
+    {
+      "field": "probabilityLeft",
+      "value": "0.8",
+      "trials": 3450,
+      "pct": 41.86
+    },
+    {
+      "field": "contrast",
+      "value": "0.0",
+      "trials": 974,
+      "pct": 11.82
+    },
+    {
+      "field": "contrast",
+      "value": "0.0625",
+      "trials": 1809,
+      "pct": 21.95
+    },
+    {
+      "field": "contrast",
+      "value": "0.125",
+      "trials": 1776,
+      "pct": 21.55
+    },
+    {
+      "field": "contrast",
+      "value": "0.25",
+      "trials": 1866,
+      "pct": 22.64
+    },
+    {
+      "field": "contrast",
+      "value": "1.0",
+      "trials": 1816,
+      "pct": 22.04
+    },
+    {
+      "field": "rewardVolume",
+      "value": "0.0",
+      "trials": 1589,
+      "pct": 19.28
+    },
+    {
+      "field": "rewardVolume",
+      "value": "1.5",
+      "trials": 6652,
+      "pct": 80.72
+    }
+  ],
+  "units_summary": {
+    "probes": 19,
+    "units": 18802,
+    "good_units": 2521
+  },
+  "units_profile": [
+    {
+      "column": "channel",
+      "dtype": "int64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 384,
+      "inf": 0.0,
+      "mean": null,
+      "std": null,
+      "min": 0.0,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 383.0
+    },
+    {
+      "column": "depth_um",
+      "dtype": "float32",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 192,
+      "inf": 0.0,
+      "mean": 1848.8043825125,
+      "std": 1141.0508250734,
+      "min": 20.0,
+      "25%": 820.0,
+      "50%": 1820.0,
+      "75%": 2840.0,
+      "max": 3840.0
+    },
+    {
+      "column": "amp",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 18802,
+      "inf": 0.0,
+      "mean": 0.00015446,
+      "std": 0.0009700551,
+      "min": 2.4857e-06,
+      "25%": 3.85656e-05,
+      "50%": 6.98816e-05,
+      "75%": 0.0001184985,
+      "max": 0.0732355853
+    },
+    {
+      "column": "peak_to_trough",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 381,
+      "inf": 0.0,
+      "mean": 0.1356150669,
+      "std": 0.4328655049,
+      "min": -2.1000039498,
+      "25%": -0.1666666667,
+      "50%": 0.2,
+      "75%": 0.4666666667,
+      "max": 2.5666714941
+    },
+    {
+      "column": "amp_max",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 18802,
+      "inf": 0.0,
+      "mean": 0.0003549505,
+      "std": 0.0021831602,
+      "min": 2.4857e-06,
+      "25%": 9.24629e-05,
+      "50%": 0.0001612263,
+      "75%": 0.0002681786,
+      "max": 0.1288246164
+    },
+    {
+      "column": "amp_min",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 18802,
+      "inf": 0.0,
+      "mean": 0.0001053643,
+      "std": 0.0006734921,
+      "min": 1.863e-06,
+      "25%": 2.88203e-05,
+      "50%": 4.81426e-05,
+      "75%": 7.6511e-05,
+      "max": 0.0604463996
+    },
+    {
+      "column": "amp_median",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 18802,
+      "inf": 0.0,
+      "mean": 0.0001488096,
+      "std": 0.0009194648,
+      "min": 2.4857e-06,
+      "25%": 3.67836e-05,
+      "50%": 6.7589e-05,
+      "75%": 0.0001156612,
+      "max": 0.0698110492
+    },
+    {
+      "column": "amp_std_dB",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 18,
+      "missing_pct": 0.1,
+      "unique": 18784,
+      "inf": 0.0,
+      "mean": 1.5217155968,
+      "std": 0.5028569415,
+      "min": 0.0638955223,
+      "25%": 1.2017622088,
+      "50%": 1.4553665484,
+      "75%": 1.7718661756,
+      "max": 7.5063797126
+    },
+    {
+      "column": "contamination",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 15875,
+      "inf": 0.0,
+      "mean": 13.9475236321,
+      "std": 359.1970791439,
+      "min": 0.0,
+      "25%": 0.0537886462,
+      "50%": 0.2502879038,
+      "75%": 0.8358875903,
+      "max": 33834.2166155817
+    },
+    {
+      "column": "contamination_alt",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 16003,
+      "inf": 0.0,
+      "mean": 0.781203963,
+      "std": 2.9999980223,
+      "min": 0.0,
+      "25%": 0.0496526201,
+      "50%": 0.1975031205,
+      "75%": 0.5115003357,
+      "max": 143.9595157032
+    },
+    {
+      "column": "drift",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 528,
+      "missing_pct": 2.81,
+      "unique": 18257,
+      "inf": 0.0,
+      "mean": 548476.2172415633,
+      "std": 1011367.9610608305,
+      "min": 0.0,
+      "25%": 30597.6928306284,
+      "50%": 233294.8776037301,
+      "75%": 696442.9755202853,
+      "max": 32419675.95469974
+    },
+    {
+      "column": "missed_spikes_est",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 1908,
+      "missing_pct": 10.15,
+      "unique": 9319,
+      "inf": 0.0,
+      "mean": 0.2786855167,
+      "std": 0.2230577329,
+      "min": 2.42e-07,
+      "25%": 0.0144928951,
+      "50%": 0.3358638821,
+      "75%": 0.5,
+      "max": 0.5
+    },
+    {
+      "column": "noise_cutoff",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 137,
+      "missing_pct": 0.73,
+      "unique": 18524,
+      "inf": 0.0,
+      "mean": 221.6250028922,
+      "std": 1584.5936631865,
+      "min": -2.2418936095,
+      "25%": 2.0193898511,
+      "50%": 32.2043308297,
+      "75%": 138.4416637626,
+      "max": 98196.3577371488
+    },
+    {
+      "column": "presence_ratio",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 4600,
+      "inf": 0.0,
+      "mean": 0.7954135344,
+      "std": 0.279390589,
+      "min": 0.0013869626,
+      "25%": 0.6244239631,
+      "50%": 0.9764150943,
+      "75%": 0.9983193277,
+      "max": 1.0
+    },
+    {
+      "column": "presence_ratio_std",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 18754,
+      "inf": 0.0,
+      "mean": 38.3110349498,
+      "std": 53.6605086126,
+      "min": 0.0372161106,
+      "25%": 7.3256273838,
+      "50%": 23.5008370907,
+      "75%": 45.6228882835,
+      "max": 1306.4611566092
+    },
+    {
+      "column": "slidingRP_viol",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 2,
+      "inf": 0.0,
+      "mean": 0.4117647059,
+      "std": 0.4921660451,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 1.0,
+      "max": 1.0
+    },
+    {
+      "column": "spike_count",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 15001,
+      "inf": 0.0,
+      "mean": 34578.7936389746,
+      "std": 54664.7875038638,
+      "min": 1.0,
+      "25%": 3229.5,
+      "50%": 19554.5,
+      "75%": 46724.0,
+      "max": 1151512.0
+    },
+    {
+      "column": "slidingRP_viol_forced",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 2,
+      "inf": 0.0,
+      "mean": 0.0106371663,
+      "std": 0.1025893596,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 1.0
+    },
+    {
+      "column": "max_confidence",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 11793,
+      "inf": 0.0,
+      "mean": 49.3982012874,
+      "std": 45.8573281343,
+      "min": 0.0,
+      "25%": 0.1161512271,
+      "50%": 41.0194131322,
+      "75%": 99.9999998567,
+      "max": 100.0
+    },
+    {
+      "column": "min_contamination",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 6258,
+      "missing_pct": 33.28,
+      "unique": 69,
+      "inf": 0.0,
+      "mean": 10.0113600128,
+      "std": 9.0974054823,
+      "min": 0.5,
+      "25%": 2.5,
+      "50%": 7.0,
+      "75%": 15.5,
+      "max": 34.5
+    },
+    {
+      "column": "n_spikes_below2",
+      "dtype": "int64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 2789,
+      "inf": 0.0,
+      "mean": 756.2239123497,
+      "std": 4102.3864971421,
+      "min": 0.0,
+      "25%": 8.0,
+      "50%": 133.0,
+      "75%": 545.0,
+      "max": 224033.0
+    },
+    {
+      "column": "firing_rate",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 18324,
+      "inf": 0.0,
+      "mean": 6.4993382735,
+      "std": 9.5977207839,
+      "min": 0.0001388847,
+      "25%": 0.651424471,
+      "50%": 3.9593797044,
+      "75%": 8.8878048012,
+      "max": 193.9644124286
+    },
+    {
+      "column": "label",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 4,
+      "inf": 0.0,
+      "mean": null,
+      "std": null,
+      "min": 0.0,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 1.0
+    },
+    {
+      "column": "bitwise_fail",
+      "dtype": "uint8",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 8,
+      "inf": 0.0,
+      "mean": null,
+      "std": null,
+      "min": 0.0,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 7.0
+    },
+    {
+      "column": "ks2_label",
+      "dtype": "str",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 2,
+      "inf": null,
+      "mean": null,
+      "std": null,
+      "min": null,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": null
+    },
+    {
+      "column": "region_id",
+      "dtype": "int64",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 141,
+      "inf": 0.0,
+      "mean": null,
+      "std": null,
+      "min": 0.0,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 589508455.0
+    },
+    {
+      "column": "acronym",
+      "dtype": "str",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 141,
+      "inf": null,
+      "mean": null,
+      "std": null,
+      "min": null,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": null
+    },
+    {
+      "column": "region_name",
+      "dtype": "str",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 141,
+      "inf": null,
+      "mean": null,
+      "std": null,
+      "min": null,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": null
+    },
+    {
+      "column": "region_level",
+      "dtype": "uint16",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 10,
+      "inf": 0.0,
+      "mean": null,
+      "std": null,
+      "min": 0.0,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 9.0
+    },
+    {
+      "column": "region_parent_id",
+      "dtype": "float64",
+      "n": 18802,
+      "missing": 712,
+      "missing_pct": 3.79,
+      "unique": 82,
+      "inf": 0.0,
+      "mean": null,
+      "std": null,
+      "min": 4.0,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": 312782628.0
+    },
+    {
+      "column": "beryl",
+      "dtype": "str",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 68,
+      "inf": null,
+      "mean": null,
+      "std": null,
+      "min": null,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": null
+    },
+    {
+      "column": "cosmos",
+      "dtype": "str",
+      "n": 18802,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 12,
+      "inf": null,
+      "mean": null,
+      "std": null,
+      "min": null,
+      "25%": null,
+      "50%": null,
+      "75%": null,
+      "max": null
+    }
+  ],
+  "units_anomalies": [
+    {
+      "check": "any_metric_nan",
+      "count": 665,
+      "of": 18802,
+      "pct": 3.54,
+      "sessions_affected": 13,
+      "sessions": 13
+    },
+    {
+      "check": "label_missing",
+      "count": 0,
+      "of": 18802,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "region_missing",
+      "count": 0,
+      "of": 18802,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "region_root_or_void",
+      "count": 712,
+      "of": 18802,
+      "pct": 3.79,
+      "sessions_affected": 7,
+      "sessions": 13
+    },
+    {
+      "check": "depth_out_of_range",
+      "count": 0,
+      "of": 18802,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    },
+    {
+      "check": "duplicate_uuid",
+      "count": 0,
+      "of": 18802,
+      "pct": 0.0,
+      "sessions_affected": 0,
+      "sessions": 13
+    }
+  ],
+  "units_by_probe": [
+    {
+      "eid": "3f859b5c-e73a-4044-b49e-34bb81e96715",
+      "lab": "cortexlab",
+      "subject": "KS094",
+      "probe": "probe00",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 864,
+      "n_regions": 14,
+      "n_good": 109,
+      "good_pct": 12.6,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 0.0,
+      "any_metric_nan_pct": 3.24,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "3f859b5c-e73a-4044-b49e-34bb81e96715",
+      "lab": "cortexlab",
+      "subject": "KS094",
+      "probe": "probe01",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 996,
+      "n_regions": 16,
+      "n_good": 164,
+      "good_pct": 16.5,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 0.1,
+      "any_metric_nan_pct": 2.91,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "46794e05-3f6a-4d35-afb3-9165091a5a74",
+      "lab": "churchlandlab",
+      "subject": "CSHL045",
+      "probe": "probe01",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 1324,
+      "n_regions": 14,
+      "n_good": 131,
+      "good_pct": 9.9,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 0.0,
+      "any_metric_nan_pct": 7.1,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "5b49aca6-a6f4-4075-931a-617ad64c219c",
+      "lab": "steinmetzlab",
+      "subject": "NR_0020",
+      "probe": "probe01",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 736,
+      "n_regions": 10,
+      "n_good": 49,
+      "good_pct": 6.7,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 0.0,
+      "any_metric_nan_pct": 5.3,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "72cb5550-43b4-4ef0-add5-e4adfdfb5e02",
+      "lab": "mainenlab",
+      "subject": "ZFM-02369",
+      "probe": "probe00",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 618,
+      "n_regions": 17,
+      "n_good": 131,
+      "good_pct": 21.2,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 0.16,
+      "any_metric_nan_pct": 3.72,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "72cb5550-43b4-4ef0-add5-e4adfdfb5e02",
+      "lab": "mainenlab",
+      "subject": "ZFM-02369",
+      "probe": "probe01",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 1246,
+      "n_regions": 9,
+      "n_good": 343,
+      "good_pct": 27.5,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 2.57,
+      "any_metric_nan_pct": 1.85,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "75b6b132-d998-4fba-8482-961418ac957d",
+      "lab": "mrsicflogellab",
+      "subject": "SWC_053",
+      "probe": "probe00",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 690,
+      "n_regions": 11,
+      "n_good": 16,
+      "good_pct": 2.3,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 0.0,
+      "any_metric_nan_pct": 7.25,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "75b6b132-d998-4fba-8482-961418ac957d",
+      "lab": "mrsicflogellab",
+      "subject": "SWC_053",
+      "probe": "probe01",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 1021,
+      "n_regions": 19,
+      "n_good": 60,
+      "good_pct": 5.9,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 3.82,
+      "any_metric_nan_pct": 2.45,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "7bee9f09-a238-42cf-b499-f51f765c6ded",
+      "lab": "danlab",
+      "subject": "DY_011",
+      "probe": "probe00",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 615,
+      "n_regions": 9,
+      "n_good": 83,
+      "good_pct": 13.5,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 0.0,
+      "any_metric_nan_pct": 1.79,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "88d24c31-52e4-49cc-9f32-6adbeb9eba87",
+      "lab": "hoferlab",
+      "subject": "SWC_043",
+      "probe": "probe00",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 910,
+      "n_regions": 7,
+      "n_good": 165,
+      "good_pct": 18.1,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 0.0,
+      "any_metric_nan_pct": 1.32,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "91bac580-76ed-41ab-ac07-89051f8d7f6e",
+      "lab": "churchlandlab_ucla",
+      "subject": "UCLA044",
+      "probe": "probe00",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 981,
+      "n_regions": 20,
+      "n_good": 78,
+      "good_pct": 8.0,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 0.92,
+      "any_metric_nan_pct": 4.89,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "a405053a-eb13-4aa4-850c-5a337e5dc7fd",
+      "lab": "angelakilab",
+      "subject": "NYU-48",
+      "probe": "probe00",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 748,
+      "n_regions": 8,
+      "n_good": 20,
+      "good_pct": 2.7,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 0.0,
+      "any_metric_nan_pct": 4.81,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "a405053a-eb13-4aa4-850c-5a337e5dc7fd",
+      "lab": "angelakilab",
+      "subject": "NYU-48",
+      "probe": "probe01",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 1203,
+      "n_regions": 8,
+      "n_good": 59,
+      "good_pct": 4.9,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 0.0,
+      "any_metric_nan_pct": 4.41,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "a82800ce-f4e3-4464-9b80-4c3d6fade333",
+      "lab": "zadorlab",
+      "subject": "CSH_ZAD_022",
+      "probe": "probe00",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 582,
+      "n_regions": 17,
+      "n_good": 54,
+      "good_pct": 9.3,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 0.34,
+      "any_metric_nan_pct": 3.09,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "a82800ce-f4e3-4464-9b80-4c3d6fade333",
+      "lab": "zadorlab",
+      "subject": "CSH_ZAD_022",
+      "probe": "probe01",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 994,
+      "n_regions": 18,
+      "n_good": 165,
+      "good_pct": 16.6,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 2.31,
+      "any_metric_nan_pct": 2.01,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "a9138924-4395-4981-83d1-530f6ff7c8fc",
+      "lab": "wittenlab",
+      "subject": "ibl_witten_26",
+      "probe": "probe00",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 1050,
+      "n_regions": 19,
+      "n_good": 93,
+      "good_pct": 8.9,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 0.0,
+      "any_metric_nan_pct": 4.19,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "a9138924-4395-4981-83d1-530f6ff7c8fc",
+      "lab": "wittenlab",
+      "subject": "ibl_witten_26",
+      "probe": "probe01",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 1364,
+      "n_regions": 5,
+      "n_good": 51,
+      "good_pct": 3.7,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 44.28,
+      "any_metric_nan_pct": 4.11,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "c16d3557-b2c1-4545-93d0-112ac0915d93",
+      "lab": "hausserlab",
+      "subject": "PL030",
+      "probe": "probe00",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 1303,
+      "n_regions": 7,
+      "n_good": 459,
+      "good_pct": 35.2,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 0.0,
+      "any_metric_nan_pct": 1.92,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    },
+    {
+      "eid": "ebce500b-c530-47de-8cb1-963c552703ea",
+      "lab": "churchlandlab_ucla",
+      "subject": "MFD_09",
+      "probe": "probe00",
+      "revision": "2024-05-06",
+      "region_source": "electrodeSites",
+      "n_units": 1557,
+      "n_regions": 16,
+      "n_good": 291,
+      "good_pct": 18.7,
+      "region_missing_pct": 0.0,
+      "region_root_or_void_pct": 0.06,
+      "any_metric_nan_pct": 1.99,
+      "depth_out_of_range_pct": 0.0,
+      "duplicate_uuid_pct": 0.0
+    }
+  ],
+  "units_labels": [
+    {
+      "label": "0.0",
+      "units": 3865,
+      "pct": 20.56
+    },
+    {
+      "label": "0.333",
+      "units": 6978,
+      "pct": 37.11
+    },
+    {
+      "label": "0.667",
+      "units": 5438,
+      "pct": 28.92
+    },
+    {
+      "label": "1.0",
+      "units": 2521,
+      "pct": 13.41
+    }
+  ],
+  "regions": [
+    {
+      "acronym": "PO",
+      "units": 1423,
+      "good_units": 276,
+      "probes": 3,
+      "sessions": 3
+    },
+    {
+      "acronym": "CP",
+      "units": 1087,
+      "good_units": 160,
+      "probes": 3,
+      "sessions": 3
+    },
+    {
+      "acronym": "CA1",
+      "units": 979,
+      "good_units": 60,
+      "probes": 8,
+      "sessions": 7
+    },
+    {
+      "acronym": "arb",
+      "units": 884,
+      "good_units": 242,
+      "probes": 6,
+      "sessions": 5
+    },
+    {
+      "acronym": "CUL4 5",
+      "units": 833,
+      "good_units": 213,
+      "probes": 4,
+      "sessions": 4
+    },
+    {
+      "acronym": "void",
+      "units": 687,
+      "good_units": 7,
+      "probes": 6,
+      "sessions": 5
+    },
+    {
+      "acronym": "CENT3",
+      "units": 568,
+      "good_units": 92,
+      "probes": 3,
+      "sessions": 3
+    },
+    {
+      "acronym": "CA3",
+      "units": 559,
+      "good_units": 51,
+      "probes": 6,
+      "sessions": 6
+    },
+    {
+      "acronym": "VISl1",
+      "units": 383,
+      "good_units": 21,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "ANcr2",
+      "units": 377,
+      "good_units": 26,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "ENTm2",
+      "units": 355,
+      "good_units": 19,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "DG-mo",
+      "units": 322,
+      "good_units": 12,
+      "probes": 6,
+      "sessions": 5
+    },
+    {
+      "acronym": "SUT",
+      "units": 306,
+      "good_units": 17,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "vVIIIn",
+      "units": 294,
+      "good_units": 95,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "ENTl2",
+      "units": 277,
+      "good_units": 10,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "GRN",
+      "units": 276,
+      "good_units": 31,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "PA",
+      "units": 257,
+      "good_units": 38,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "MOs6a",
+      "units": 257,
+      "good_units": 6,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "LP",
+      "units": 250,
+      "good_units": 104,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "MRN",
+      "units": 248,
+      "good_units": 26,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "PRM",
+      "units": 246,
+      "good_units": 19,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "ACB",
+      "units": 237,
+      "good_units": 33,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "NOD",
+      "units": 224,
+      "good_units": 20,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "PB",
+      "units": 222,
+      "good_units": 11,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "P",
+      "units": 209,
+      "good_units": 65,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "LGd-co",
+      "units": 202,
+      "good_units": 56,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "APN",
+      "units": 197,
+      "good_units": 12,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "MOp6a",
+      "units": 189,
+      "good_units": 30,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "TR",
+      "units": 185,
+      "good_units": 18,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "AUDp5",
+      "units": 176,
+      "good_units": 26,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "DG-sg",
+      "units": 173,
+      "good_units": 4,
+      "probes": 5,
+      "sessions": 4
+    },
+    {
+      "acronym": "LD",
+      "units": 173,
+      "good_units": 43,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "PRP",
+      "units": 168,
+      "good_units": 27,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "MV",
+      "units": 166,
+      "good_units": 21,
+      "probes": 3,
+      "sessions": 3
+    },
+    {
+      "acronym": "VCO",
+      "units": 166,
+      "good_units": 45,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "MY",
+      "units": 165,
+      "good_units": 34,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "ZI",
+      "units": 150,
+      "good_units": 15,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "SSp-tr5",
+      "units": 147,
+      "good_units": 46,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "MOs5",
+      "units": 143,
+      "good_units": 1,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "RT",
+      "units": 143,
+      "good_units": 16,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "SSp-tr4",
+      "units": 139,
+      "good_units": 25,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "P5",
+      "units": 136,
+      "good_units": 14,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "cbc",
+      "units": 124,
+      "good_units": 17,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "SSp-tr2/3",
+      "units": 119,
+      "good_units": 4,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "SSp-tr6a",
+      "units": 118,
+      "good_units": 25,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "ANcr1",
+      "units": 109,
+      "good_units": 5,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "SSs4",
+      "units": 103,
+      "good_units": 8,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "SSp-bfd2/3",
+      "units": 101,
+      "good_units": 2,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "MB",
+      "units": 99,
+      "good_units": 7,
+      "probes": 3,
+      "sessions": 3
+    },
+    {
+      "acronym": "V4",
+      "units": 97,
+      "good_units": 1,
+      "probes": 3,
+      "sessions": 3
+    },
+    {
+      "acronym": "PGRNd",
+      "units": 97,
+      "good_units": 6,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "COApm",
+      "units": 96,
+      "good_units": 4,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "AUDd5",
+      "units": 95,
+      "good_units": 18,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "CB",
+      "units": 95,
+      "good_units": 23,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "STR",
+      "units": 94,
+      "good_units": 11,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "LGv",
+      "units": 90,
+      "good_units": 15,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "SCig",
+      "units": 88,
+      "good_units": 7,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "ar",
+      "units": 87,
+      "good_units": 10,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "TEa5",
+      "units": 83,
+      "good_units": 12,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "ECT5",
+      "units": 83,
+      "good_units": 12,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "CA2",
+      "units": 80,
+      "good_units": 1,
+      "probes": 3,
+      "sessions": 3
+    },
+    {
+      "acronym": "tspc",
+      "units": 80,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "AUDv5",
+      "units": 75,
+      "good_units": 17,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "int",
+      "units": 72,
+      "good_units": 6,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "LGd-ip",
+      "units": 72,
+      "good_units": 22,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "V",
+      "units": 71,
+      "good_units": 9,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "VISa2/3",
+      "units": 66,
+      "good_units": 5,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "MOp5",
+      "units": 64,
+      "good_units": 11,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "VISp2/3",
+      "units": 63,
+      "good_units": 4,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "ENTm1",
+      "units": 60,
+      "good_units": 6,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "LGd-sh",
+      "units": 59,
+      "good_units": 10,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "VISpor1",
+      "units": 57,
+      "good_units": 1,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "BST",
+      "units": 56,
+      "good_units": 7,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "fiber tracts",
+      "units": 54,
+      "good_units": 3,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "ccg",
+      "units": 54,
+      "good_units": 2,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "mlf",
+      "units": 49,
+      "good_units": 3,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "CTXsp",
+      "units": 49,
+      "good_units": 4,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "VPLpc",
+      "units": 48,
+      "good_units": 3,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "VISpor2/3",
+      "units": 48,
+      "good_units": 2,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "EPv",
+      "units": 48,
+      "good_units": 5,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "alv",
+      "units": 47,
+      "good_units": 4,
+      "probes": 8,
+      "sessions": 7
+    },
+    {
+      "acronym": "VISa5",
+      "units": 46,
+      "good_units": 9,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "VISa6a",
+      "units": 45,
+      "good_units": 0,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "scwm",
+      "units": 43,
+      "good_units": 8,
+      "probes": 6,
+      "sessions": 6
+    },
+    {
+      "acronym": "TH",
+      "units": 41,
+      "good_units": 6,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "SSs5",
+      "units": 40,
+      "good_units": 10,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "ICe",
+      "units": 40,
+      "good_units": 3,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "cpd",
+      "units": 39,
+      "good_units": 2,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "fa",
+      "units": 37,
+      "good_units": 5,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "SSp-bfd1",
+      "units": 37,
+      "good_units": 1,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "opt",
+      "units": 37,
+      "good_units": 2,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "CENT2",
+      "units": 34,
+      "good_units": 1,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "MOp2/3",
+      "units": 32,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "SSs2/3",
+      "units": 30,
+      "good_units": 1,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "VISp5",
+      "units": 29,
+      "good_units": 5,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "uf",
+      "units": 29,
+      "good_units": 9,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "ccb",
+      "units": 29,
+      "good_units": 1,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "chpl",
+      "units": 29,
+      "good_units": 1,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "VL",
+      "units": 28,
+      "good_units": 2,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "RSPagl1",
+      "units": 27,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "VISa4",
+      "units": 27,
+      "good_units": 11,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "root",
+      "units": 25,
+      "good_units": 1,
+      "probes": 6,
+      "sessions": 6
+    },
+    {
+      "acronym": "VISp4",
+      "units": 25,
+      "good_units": 5,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "st",
+      "units": 23,
+      "good_units": 3,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "VISpl1",
+      "units": 23,
+      "good_units": 0,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "scp",
+      "units": 21,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "SSp-tr6b",
+      "units": 20,
+      "good_units": 3,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "IO",
+      "units": 20,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "MOp6b",
+      "units": 17,
+      "good_units": 2,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "cing",
+      "units": 17,
+      "good_units": 0,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "ECT2/3",
+      "units": 17,
+      "good_units": 1,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "RR",
+      "units": 15,
+      "good_units": 2,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "VISa1",
+      "units": 15,
+      "good_units": 3,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "ENTl1",
+      "units": 15,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "PERI2/3",
+      "units": 14,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "BMAp",
+      "units": 14,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "VISp6a",
+      "units": 14,
+      "good_units": 3,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "VISp1",
+      "units": 14,
+      "good_units": 0,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "ml",
+      "units": 14,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "ll",
+      "units": 13,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "or",
+      "units": 13,
+      "good_units": 4,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "VISa6b",
+      "units": 13,
+      "good_units": 1,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "fp",
+      "units": 12,
+      "good_units": 0,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "sctv",
+      "units": 12,
+      "good_units": 1,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "VISam6a",
+      "units": 11,
+      "good_units": 2,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "VeCB",
+      "units": 10,
+      "good_units": 2,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "OLF",
+      "units": 10,
+      "good_units": 2,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "ec",
+      "units": 8,
+      "good_units": 4,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "ccs",
+      "units": 8,
+      "good_units": 3,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "AUDv6a",
+      "units": 7,
+      "good_units": 1,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "MOs6b",
+      "units": 6,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "DG-po",
+      "units": 5,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "ProS",
+      "units": 4,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "bsc",
+      "units": 4,
+      "good_units": 0,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "acronym": "AUDp6a",
+      "units": 3,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "LING",
+      "units": 3,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "RSPagl2/3",
+      "units": 3,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "VISam5",
+      "units": 3,
+      "good_units": 1,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "HPF",
+      "units": 2,
+      "good_units": 1,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "RSPd1",
+      "units": 1,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "acronym": "VISp6b",
+      "units": 1,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    }
+  ],
+  "regions_beryl": [
+    {
+      "beryl": "root",
+      "units": 3047,
+      "good_units": 582,
+      "probes": 17,
+      "sessions": 13
+    },
+    {
+      "beryl": "PO",
+      "units": 1423,
+      "good_units": 276,
+      "probes": 3,
+      "sessions": 3
+    },
+    {
+      "beryl": "CP",
+      "units": 1087,
+      "good_units": 160,
+      "probes": 3,
+      "sessions": 3
+    },
+    {
+      "beryl": "CA1",
+      "units": 979,
+      "good_units": 60,
+      "probes": 8,
+      "sessions": 7
+    },
+    {
+      "beryl": "CUL4 5",
+      "units": 833,
+      "good_units": 213,
+      "probes": 4,
+      "sessions": 4
+    },
+    {
+      "beryl": "void",
+      "units": 687,
+      "good_units": 7,
+      "probes": 6,
+      "sessions": 5
+    },
+    {
+      "beryl": "CENT3",
+      "units": 568,
+      "good_units": 92,
+      "probes": 3,
+      "sessions": 3
+    },
+    {
+      "beryl": "CA3",
+      "units": 559,
+      "good_units": 51,
+      "probes": 6,
+      "sessions": 6
+    },
+    {
+      "beryl": "SSp-tr",
+      "units": 543,
+      "good_units": 103,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "beryl": "DG",
+      "units": 500,
+      "good_units": 16,
+      "probes": 6,
+      "sessions": 5
+    },
+    {
+      "beryl": "ENTm",
+      "units": 415,
+      "good_units": 25,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "MOs",
+      "units": 406,
+      "good_units": 7,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "beryl": "VISl",
+      "units": 383,
+      "good_units": 21,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "ANcr2",
+      "units": 377,
+      "good_units": 26,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "LGd",
+      "units": 333,
+      "good_units": 88,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "beryl": "SUT",
+      "units": 306,
+      "good_units": 17,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "MOp",
+      "units": 302,
+      "good_units": 43,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "beryl": "ENTl",
+      "units": 292,
+      "good_units": 10,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "GRN",
+      "units": 276,
+      "good_units": 31,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "beryl": "PA",
+      "units": 257,
+      "good_units": 38,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "beryl": "LP",
+      "units": 250,
+      "good_units": 104,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "beryl": "MRN",
+      "units": 248,
+      "good_units": 26,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "PRM",
+      "units": 246,
+      "good_units": 19,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "ACB",
+      "units": 237,
+      "good_units": 33,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "beryl": "NOD",
+      "units": 224,
+      "good_units": 20,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "PB",
+      "units": 222,
+      "good_units": 11,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "VISa",
+      "units": 212,
+      "good_units": 29,
+      "probes": 3,
+      "sessions": 3
+    },
+    {
+      "beryl": "APN",
+      "units": 197,
+      "good_units": 12,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "TR",
+      "units": 185,
+      "good_units": 18,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "AUDp",
+      "units": 179,
+      "good_units": 26,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "SSs",
+      "units": 173,
+      "good_units": 19,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "LD",
+      "units": 173,
+      "good_units": 43,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "PRP",
+      "units": 168,
+      "good_units": 27,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "beryl": "VCO",
+      "units": 166,
+      "good_units": 45,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "MV",
+      "units": 166,
+      "good_units": 21,
+      "probes": 3,
+      "sessions": 3
+    },
+    {
+      "beryl": "ZI",
+      "units": 150,
+      "good_units": 15,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "VISp",
+      "units": 146,
+      "good_units": 17,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "beryl": "RT",
+      "units": 143,
+      "good_units": 16,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "SSp-bfd",
+      "units": 138,
+      "good_units": 3,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "P5",
+      "units": 136,
+      "good_units": 14,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "ANcr1",
+      "units": 109,
+      "good_units": 5,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "VISpor",
+      "units": 105,
+      "good_units": 3,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "ECT",
+      "units": 100,
+      "good_units": 13,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "PGRN",
+      "units": 97,
+      "good_units": 6,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "COAp",
+      "units": 96,
+      "good_units": 4,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "beryl": "AUDd",
+      "units": 95,
+      "good_units": 18,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "LGv",
+      "units": 90,
+      "good_units": 15,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "SCm",
+      "units": 88,
+      "good_units": 7,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "TEa",
+      "units": 83,
+      "good_units": 12,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "AUDv",
+      "units": 82,
+      "good_units": 18,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "CA2",
+      "units": 80,
+      "good_units": 1,
+      "probes": 3,
+      "sessions": 3
+    },
+    {
+      "beryl": "V",
+      "units": 71,
+      "good_units": 9,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "BST",
+      "units": 56,
+      "good_units": 7,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "EPv",
+      "units": 48,
+      "good_units": 5,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "VPLpc",
+      "units": 48,
+      "good_units": 3,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "IC",
+      "units": 40,
+      "good_units": 3,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "CENT2",
+      "units": 34,
+      "good_units": 1,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "RSPagl",
+      "units": 30,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "VISpl",
+      "units": 23,
+      "good_units": 0,
+      "probes": 2,
+      "sessions": 2
+    },
+    {
+      "beryl": "IO",
+      "units": 20,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "RR",
+      "units": 15,
+      "good_units": 2,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "BMA",
+      "units": 14,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "VISam",
+      "units": 14,
+      "good_units": 3,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "PERI",
+      "units": 14,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "VeCB",
+      "units": 10,
+      "good_units": 2,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "ProS",
+      "units": 4,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "LING",
+      "units": 3,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    },
+    {
+      "beryl": "RSPd",
+      "units": 1,
+      "good_units": 0,
+      "probes": 1,
+      "sessions": 1
+    }
+  ],
+  "regions_cosmos": [
+    {
+      "cosmos": "Isocortex",
+      "units": 3029,
+      "good_units": 335,
+      "probes": 11,
+      "sessions": 9
+    },
+    {
+      "cosmos": "HPF",
+      "units": 2831,
+      "good_units": 164,
+      "probes": 9,
+      "sessions": 8
+    },
+    {
+      "cosmos": "TH",
+      "units": 2501,
+      "good_units": 551,
+      "probes": 5,
+      "sessions": 5
+    },
+    {
+      "cosmos": "CB",
+      "units": 2499,
+      "good_units": 401,
+      "probes": 6,
+      "sessions": 5
+    },
+    {
+      "cosmos": "root",
+      "units": 2283,
+      "good_units": 429,
+      "probes": 17,
+      "sessions": 13
+    },
+    {
+      "cosmos": "HB",
+      "units": 2002,
+      "good_units": 280,
+      "probes": 5,
+      "sessions": 4
+    },
+    {
+      "cosmos": "CNU",
+      "units": 1474,
+      "good_units": 211,
+      "probes": 4,
+      "sessions": 4
+    },
+    {
+      "cosmos": "void",
+      "units": 687,
+      "good_units": 7,
+      "probes": 6,
+      "sessions": 5
+    },
+    {
+      "cosmos": "MB",
+      "units": 687,
+      "good_units": 57,
+      "probes": 4,
+      "sessions": 3
+    },
+    {
+      "cosmos": "CTXsp",
+      "units": 368,
+      "good_units": 47,
+      "probes": 3,
+      "sessions": 3
+    },
+    {
+      "cosmos": "OLF",
+      "units": 291,
+      "good_units": 24,
+      "probes": 3,
+      "sessions": 3
+    },
+    {
+      "cosmos": "HY",
+      "units": 150,
+      "good_units": 15,
+      "probes": 1,
+      "sessions": 1
+    }
+  ],
+  "spikes": [
+    {
+      "eid": "ebce500b-c530-47de-8cb1-963c552703ea",
+      "probe": "probe00",
+      "n_spikes": 80867860,
+      "t_min": 0.0010006919,
+      "t_max": 7200.2192812668,
+      "nan_times": 0,
+      "negative_times": 0,
+      "non_monotonic_times": 0,
+      "nan_depths": 737,
+      "depth_out_of_range": 0,
+      "invalid_cluster_refs": 0,
+      "clusters_without_spikes": 0
+    }
+  ]
+}
