@@ -6,3 +6,4 @@ tables/
 dbt/target/
 dbt/logs/
 .dagster/
+.tmp_dagster*/

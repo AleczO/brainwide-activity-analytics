@@ -1,8 +1,8 @@
 """Summarise statistics, missing data and anomalies of the staged data.
 
 Reads ``data/raw`` (produced by ``scripts/download.py``) and writes
-``reports/data_quality.md``, ``reports/data_quality.json`` and one CSV per
-table in ``reports/tables``.
+``docs/reports/data_quality.md``, ``docs/reports/data_quality.json`` and one CSV per
+table in ``docs/reports/tables``.
 """
 
 import argparse

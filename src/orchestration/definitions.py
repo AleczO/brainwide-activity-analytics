@@ -15,13 +15,17 @@ from dagster import (
     AssetSelection,
     AssetSpec,
     Config,
+    DefaultScheduleStatus,
     Definitions,
     MaterializeResult,
     MetadataValue,
     RetryPolicy,
+    RunFailureSensorContext,
+    ScheduleDefinition,
     asset,
     define_asset_job,
     multi_asset,
+    run_failure_sensor,
 )
 from dagster_dbt import DbtCliResource, DbtProject, dbt_assets
 
@@ -165,6 +169,31 @@ def bronze_warehouse(context: AssetExecutionContext, config: SessionIngestConfig
     )
 
 
+@multi_asset(
+    specs=[
+        AssetSpec(AssetKey(["bronze", "cell_atlas_counts"]), group_name="bronze"),
+        AssetSpec(AssetKey(["bronze", "cell_atlas_densities"]), group_name="bronze"),
+    ],
+    retry_policy=DEFAULT_RETRY,
+    description="Load static Blue Brain Cell Atlas CSVs (cell counts & densities) into DuckDB bronze.*.",
+)
+def bronze_cell_atlas(context: AssetExecutionContext):
+    counts = bronze.load_cell_atlas_bronze(
+        raw_dir=proj_config.RAW_DIR,
+        warehouse_path=proj_config.WAREHOUSE_PATH,
+        run_id=context.run_id[:12],
+    )
+    context.log.info("Bronze Cell Atlas load complete: %s", counts)
+    yield MaterializeResult(
+        asset_key=AssetKey(["bronze", "cell_atlas_counts"]),
+        metadata={"rows": counts["cell_atlas_counts"]},
+    )
+    yield MaterializeResult(
+        asset_key=AssetKey(["bronze", "cell_atlas_densities"]),
+        metadata={"rows": counts["cell_atlas_densities"]},
+    )
+
+
 @dbt_assets(manifest=dbt_project.manifest_path)
 def silver_dbt_assets(context: AssetExecutionContext, dbt: DbtCliResource):
     yield from dbt.cli(["build"], context=context).stream()
@@ -186,9 +215,38 @@ bronze_to_silver_job = define_asset_job(
     description="End-to-end Stage II pipeline: Staging -> Bronze (DuckDB) -> Silver & Quarantine (dbt build + tests).",
 )
 
+weekly_sync_schedule = ScheduleDefinition(
+    name="weekly_sync_schedule",
+    job=bronze_to_silver_job,
+    cron_schedule="0 6 * * 1",
+    default_status=DefaultScheduleStatus.STOPPED,
+    description=(
+        "Optional weekly schedule (stopped by default because IBL Brain-Wide Map 2025 is a frozen release; "
+        "runs are normally triggered on demand when extending n_sessions)."
+    ),
+)
+
+
+@run_failure_sensor(
+    name="pipeline_failure_alert_sensor",
+    monitored_jobs=[bronze_to_silver_job],
+    description="Logs a structured failure alert whenever bronze_to_silver_job fails.",
+)
+def pipeline_failure_alert_sensor(context: RunFailureSensorContext):
+    run = context.dagster_run
+    context.log.error(
+        "[ALERT] Job '%s' (run_id=%s) failed: %s",
+        run.job_name,
+        run.run_id,
+        context.failure_event.message,
+    )
+
+
 defs = Definitions(
-    assets=[ibl_release_metadata, extracted_sessions, bronze_warehouse, silver_dbt_assets],
+    assets=[ibl_release_metadata, extracted_sessions, bronze_warehouse, bronze_cell_atlas, silver_dbt_assets],
     jobs=[bronze_to_silver_job],
+    schedules=[weekly_sync_schedule],
+    sensors=[pipeline_failure_alert_sensor],
     resources={
         "dbt": DbtCliResource(
             project_dir=dbt_project,

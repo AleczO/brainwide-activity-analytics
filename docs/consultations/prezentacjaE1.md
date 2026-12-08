@@ -234,13 +234,13 @@ Przedziały bez wyładowań są zapisywane jawnie jako wiersze z wartością `0`
 
 Atrybuty podzielono na przekrojowe (filtrowanie, grupowanie, drążenie) i opisowe (identyfikacja i etykiety).
 
-| Wymiar | Atrybuty do przekrojów | Atrybuty opisowe |
+| Wymiar | Atrybuty do przekrojów (filtrowanie, grupowanie, drążenie) | Atrybuty opisowe (identyfikacja, etykiety, wartości ciągłe) |
 | --- | --- | --- |
-| **Region mózgu** *(wymiar zgodny)* | region nadrzędny, poziom w hierarchii, główny podział (przodo-/śród-/tyłomózgowie), gęstości i udziały typów komórek z Cell Atlas | akronim i nazwa Allen CCF |
-| **Jednostka** | głębokość, amplituda, metryki jakości, etykieta jakości (`label`), położenie w atlasie (Allen / Beryl / Cosmos) | identyfikator jednostki (`uuid`) |
-| **Próba** | kontrast bodźca, strona bodźca, blok prawdopodobieństwa, wybór myszy, wynik (sukces/błąd), nagroda, flaga kwarantanny / braku ruchu | numer próby |
-| **Przedział czasowy** | numer przedziału względem bodźca, faza (przed bodźcem / odpowiedź) | czas początku i końca |
-| **Sesja** | laboratorium, instytucja, data, protokół, liczba prób, skuteczność, flaga QC kółka, płeć, wiek, masa i szczep myszy | identyfikator sesji, identyfikator myszy |
+| **Region mózgu** *(wymiar zgodny)* | akronim Allen CCF, region nadrzędny, poziom w hierarchii, główny podział (przodo-/śród-/tyłomózgowie), parcelacje Beryl i Cosmos | pełna nazwa Allen CCF, gęstości i udziały typów komórek z Cell Atlas |
+| **Jednostka** | etykieta jakości (`label`), flaga dobrej jednostki (`is_good_unit`), flaga nieprzypisanego regionu (`root`/`void`) | identyfikator jednostki (`uuid`), głębokość (µm), amplituda, szczegółowe metryki jakości (`drift`, `contamination`, `presence_ratio`) |
+| **Próba** | kontrast bodźca, strona bodźca, blok prawdopodobieństwa, wybór myszy, wynik (sukces/błąd), flaga kwarantanny, flaga braku ruchu | numer próby, objętość nagrody (µl) |
+| **Przedział czasowy** | numer przedziału względem bodźca, faza (przed bodźcem / odpowiedź) | czas początku i końca przedziału |
+| **Sesja** | laboratorium, instytucja, data (rok/miesiąc), protokół, flaga QC kółka, płeć myszy, szczep myszy | identyfikator sesji, identyfikator myszy, liczba prób, skuteczność sesji, wiek i masa myszy |
 
 **Kluczowe decyzje modelowe:**
 - **Spłaszczenie wymiaru `Sesja`:** zawiera atrybuty nagrania, zwierzęcia i laboratorium (niezmienne w ramach sesji). Rozdzielenie ich na trzy osobne wymiary utworzyłoby zbyt ubogie tabele po 2–3 atrybuty.

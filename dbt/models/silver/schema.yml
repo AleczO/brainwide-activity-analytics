@@ -139,8 +139,25 @@ models:
         tests:
           - not_null
 
+  - name: silver_cell_atlas
+    description: "Cleansed Blue Brain Cell Atlas (Ero et al. 2018) combining cell counts and densities [mm-3] per region."
+    columns:
+      - name: region_name_key
+        tests:
+          - not_null
+          - unique
+      - name: atlas_region_name
+        tests:
+          - not_null
+      - name: cells_count
+        tests:
+          - not_null
+      - name: cells_density_mm3
+        tests:
+          - not_null
+
   - name: silver_regions
-    description: "Conformed master data table of Allen CCF brain regions with Beryl and Cosmos parcellations."
+    description: "Conformed master data table of Allen CCF brain regions enriched with Blue Brain Cell Atlas metrics."
     columns:
       - name: region_id
         tests:

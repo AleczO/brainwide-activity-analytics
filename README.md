@@ -26,7 +26,7 @@ The ELT pipeline is orchestrated by **Dagster** (`src/orchestration/definitions.
 | **Silver & Quarantine** | `data/warehouse.duckdb` (`silver.*`) | `dbt/` (`models/silver/`, `tests/`) | Cleanses, normalizes `NaN` → `NULL`, deduplicates, splits valid records (`silver_*`) from anomalies (`quarantine_*`), and runs 46 automated dbt data quality tests. |
 
 - **`src/orchestration/`** sits *above* the data layers — it defines the Dagster asset graph (`staging → bronze → silver`), retry policies, and `bronze_to_silver_job`.
-- **`src/profiling/`** holds standalone Stage I exploratory quality scripts generating `reports/data_quality.md`.
+- **`src/profiling/`** holds standalone Stage I exploratory quality scripts generating `docs/reports/data_quality.md`.
 
 ## Project structure
 
@@ -47,12 +47,13 @@ The ELT pipeline is orchestrated by **Dagster** (`src/orchestration/definitions.
 ├── scripts/
 │   ├── download.py        # CLI for incremental download of release metadata & sessions
 │   ├── load_bronze.py     # CLI for idempotent Bronze load into DuckDB
-│   └── profile_data.py    # CLI to generate reports/data_quality.md (+ JSON & CSV tables)
+│   └── profile_data.py    # CLI to generate docs/reports/data_quality.md (+ JSON & CSV tables)
 ├── docs/
 │   ├── data.md            # data sources, file formats, tools & licenses
-│   └── consultations/     # Stage I presentation & documentation
+│   ├── dbt.md             # Silver/Quarantine models, quality gates & dbt commands
+│   ├── consultations/     # Stage I presentation & documentation
+│   └── reports/           # generated Stage I data quality reports and tables
 ├── notebooks/             # exploratory analysis
-├── reports/               # generated data quality reports and tables
 ├── environment.yml        # exported Conda environment (analytics)
 └── pyproject.toml
 ```
@@ -83,7 +84,7 @@ Open **http://localhost:3000** to inspect the `staging → bronze → silver` as
 python scripts/download.py --n-sessions 12   # release metadata + 12 sessions (one per lab)
 python scripts/load_bronze.py                # idempotent Bronze load into data/warehouse.duckdb
 dbt build --project-dir dbt --profiles-dir dbt
-python scripts/profile_data.py               # -> reports/data_quality.md (+ JSON, CSV tables)
+python scripts/profile_data.py               # -> docs/reports/data_quality.md (+ JSON, CSV tables)
 ```
 
 ## License

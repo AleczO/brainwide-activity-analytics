@@ -7,8 +7,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = Path(os.environ.get("BWM_DATA_DIR", PROJECT_ROOT / "data"))
 RAW_DIR = DATA_DIR / "raw"
 WAREHOUSE_PATH = Path(os.environ.get("BWM_WAREHOUSE_PATH", DATA_DIR / "warehouse.duckdb"))
-CELL_ATLAS_PATH = RAW_DIR / "cell_atlas" / "cell_atlas.csv"
-REPORTS_DIR = PROJECT_ROOT / "reports"
+CELL_ATLAS_DIR = RAW_DIR / "cell_atlas"
+REPORTS_DIR = PROJECT_ROOT / "docs" / "reports"
 
 # --- source ---
 ONE_BASE_URL = "https://openalyx.internationalbrainlab.org"

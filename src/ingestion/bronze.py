@@ -179,13 +179,57 @@ def load_incremental_parquet_dir(
     }
 
 
+def _find_csv_case_insensitive(directory: Path, stem: str) -> Path | None:
+    if not directory.exists():
+        return None
+    for path in directory.iterdir():
+        if path.is_file() and path.stem.lower() == stem.lower() and path.suffix.lower() == ".csv":
+            return path
+    return None
+
+
+def load_cell_atlas_bronze(
+    raw_dir: Path = config.RAW_DIR,
+    warehouse_path: Path = config.WAREHOUSE_PATH,
+    run_id: str | None = None,
+) -> dict[str, int]:
+    """Load static Blue Brain Cell Atlas CSVs (counts & densities) into bronze schema."""
+    run_id = run_id or uuid.uuid4().hex[:12]
+    loaded_at = datetime.now(timezone.utc)
+    atlas_dir = raw_dir / "cell_atlas"
+    counts: dict[str, int] = {}
+
+    with _connect(warehouse_path) as con:
+        for table_suffix, stem in (("cell_atlas_counts", "cell_counts"), ("cell_atlas_densities", "cell_densities")):
+            src = _find_csv_case_insensitive(atlas_dir, stem)
+            if src is None:
+                raise FileNotFoundError(f"Missing Blue Brain Cell Atlas file ({stem}.csv) in {atlas_dir}")
+            rel = _rel_path(src, raw_dir)
+            con.execute(
+                f"""
+                CREATE OR REPLACE TABLE bronze.{table_suffix} AS
+                SELECT
+                    *,
+                    CAST(? AS TIMESTAMPTZ) AS _loaded_at,
+                    CAST(? AS VARCHAR) AS _run_id,
+                    CAST(? AS VARCHAR) AS _source_file
+                FROM read_csv_auto(?, header=true)
+                """,
+                [loaded_at, run_id, rel, str(src)],
+            )
+            counts[table_suffix] = con.execute(f"SELECT COUNT(*) FROM bronze.{table_suffix}").fetchone()[0]
+            log.info("bronze.%s: %d rows (run_id=%s)", table_suffix, counts[table_suffix], run_id)
+
+    return counts
+
+
 def load_all_bronze(
     raw_dir: Path = config.RAW_DIR,
     warehouse_path: Path = config.WAREHOUSE_PATH,
     run_id: str | None = None,
     overwrite: bool = False,
 ) -> dict[str, dict[str, int] | int]:
-    """Load catalog, trials, units and download_log into DuckDB bronze schema."""
+    """Load catalog, trials, units, cell atlas and download_log into DuckDB bronze schema."""
     run_id = run_id or uuid.uuid4().hex[:12]
     loaded_at = datetime.now(timezone.utc)
 
@@ -197,6 +241,8 @@ def load_all_bronze(
     summary["units"] = load_incremental_parquet_dir(
         "units", "clusters", raw_dir, warehouse_path, run_id=run_id, overwrite=overwrite
     )
+    if (raw_dir / "cell_atlas").exists():
+        summary["cell_atlas"] = load_cell_atlas_bronze(raw_dir, warehouse_path, run_id=run_id)
 
     log_csv = raw_dir / "download_log.csv"
     if log_csv.exists():

@@ -15,3 +15,7 @@ sources:
         description: "Raw spike-sorted units with IBL quality metrics and Allen/Beryl/Cosmos regions."
       - name: download_log
         description: "Audit log of incremental extraction attempts."
+      - name: cell_atlas_counts
+        description: "Blue Brain Cell Atlas (Ero et al. 2018) cell counts per Allen CCF brain region."
+      - name: cell_atlas_densities
+        description: "Blue Brain Cell Atlas (Ero et al. 2018) cell densities [mm-3] per Allen CCF brain region."
