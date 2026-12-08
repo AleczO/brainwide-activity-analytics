@@ -15,11 +15,11 @@ Czas prezentacji: 15–20 minut
 ### Przepływ danych (architektura medalionu: Staging → Bronze → Silver)
 
 ```text
-IBL Brain-Wide Map (ONE API) ──> Staging (data/raw/*.parquet) ──> Bronze (DuckDB: bronze.*) ──┐
-                                                                                              ├──> Silver & Kwarantanna (DuckDB: silver.*)
-Blue Brain Cell Atlas (.csv) ───────────────────────────────────> Bronze (DuckDB: bronze.*) ──┘      [dbt build + 51 testów jakości]
+IBL Brain-Wide Map (ONE API) ──> Staging (data/raw/*.parquet) ──┐
+                                                                ├──> Bronze (DuckDB: bronze.*) ──> Silver & Kwarantanna (DuckDB: silver.*)
+Blue Brain Cell Atlas (data/raw/cell_atlas/*.CSV) ──────────────┘                                  [dbt build + 51 testów jakości]
 
-                                          Orkiestracja całości: Dagster (bronze_to_silver_job)
+                                      Orkiestracja całości: Dagster (bronze_to_silver_job)
 ```
 
 ### Stos technologiczny i trwałe repozytorium (zakres Etapu II)
@@ -52,8 +52,8 @@ Ponieważ wydanie IBL Brain-Wide Map 2025 jest zamrożone, **jednostką przyrost
    - **Watermarking po `_source_file`:** przed ładowaniem potok odpytuje `SELECT DISTINCT _source_file FROM bronze.trials` (i `bronze.units`). Już załadowane pliki są pomijane.
 
 ### Jak zapewniona jest idempotentność
-- Ponowne uruchomienie tego samego przebiegu (np. `n_sessions = 13`) kończy się wynikiem `files_loaded = 0, files_skipped = 13` – **zero duplikatów**.
-- W trybie wymuszonego przeładowania (`overwrite = True`) kod wykonuje `DELETE FROM bronze.<table> WHERE _source_file = ?` + `INSERT INTO ... BY NAME` wewnątrz jednej **transakcji SQL** (`BEGIN TRANSACTION` / `COMMIT` / `ROLLBACK`).
+- Ponowne uruchomienie tego samego przebiegu (np. `n_sessions = 13`) kończy się wynikiem `files_loaded = 0, files_skipped = 13`.
+- W trybie wymuszonego przeładowania (`overwrite = True`) kod wykonuje `DELETE FROM bronze.<table> WHERE _source_file = ?` + `INSERT INTO ... BY NAME` wewnątrz jednej transakcji SQL (`BEGIN TRANSACTION` / `COMMIT` / `ROLLBACK`).
 - Dodatkowo każdy model w `dbt` zawiera deduplikację `QUALIFY ROW_NUMBER() OVER (PARTITION BY <klucz> ORDER BY _loaded_at DESC) = 1`.
 
 ---
@@ -88,8 +88,8 @@ Ponieważ wydanie IBL Brain-Wide Map 2025 jest zamrożone, **jednostką przyrost
   - Gałąź IBL: `ibl_release_metadata → extracted_sessions → bronze/{sessions, probes, trials, units}`
   - Gałąź Cell Atlas: `bronze/{cell_atlas_counts, cell_atlas_densities} → silver_cell_atlas`
   - Warstwa Silver (`dbt`): `silver_sessions`, `quarantine_sessions`, `silver_probes`, `silver_trials`, `quarantine_trials`, `silver_units`, `silver_regions` (połączenie obu gałęzi).
-- **Job wykonawczy:** `bronze_to_silver_job` uruchamia cały łańcuch od ekstrakcji po 51 testów jakości dbt (raportowanych w UI jako *Asset Checks*).
-- **Obsługa błędów i niezawodność:**
+- **Job wykonawczy:** `bronze_to_silver_job` uruchamia łańcuch ekstrakcji i 51 testów jakości dbt.
+- **Obsługa błędów:**
   - Polityka ponawiania `RetryPolicy(max_retries=2, delay=5)` na krokach ekstrakcji i ładowania Bronze.
   - Izolacja błędów pobierania pojedynczych sesji w `ingest.py` (błąd HTTP nie przerywa partii, trafia do `download_log.csv`).
   - Pełne logowanie kroków i metryk wykonania (`files_loaded`, `files_skipped`, `total_rows`) w Dagster UI.
@@ -103,7 +103,7 @@ Ponieważ wydanie IBL Brain-Wide Map 2025 jest zamrożone, **jednostką przyrost
 
 W ramach demonstracji na żywo prezentowany jest pełny, zautomatyzowany przepływ danych w środowisku lokalnym (Dagster UI pod adresem `http://localhost:3000` oraz trwały magazyn `data/warehouse.duckdb`):
 
-1. **Przegląd grafu zależności (Global Asset Lineage):** przedstawienie trzech warstw (`staging → bronze → silver`), połączenia dwóch niezależnych źródeł danych (IBL Brain-Wide Map oraz Blue Brain Cell Atlas) w tabeli `silver_regions`, a także konfiguracji harmonogramu (`weekly_sync_schedule`) i sensora alertowania (`pipeline_failure_alert_sensor`).
+1. **Przegląd grafu zależności:** przedstawienie trzech warstw (`staging → bronze → silver`), połączenia dwóch niezależnych źródeł danych (IBL Brain-Wide Map oraz Blue Brain Cell Atlas) w tabeli `silver_regions`, a także konfiguracji harmonogramu (`weekly_sync_schedule`) i sensora alertowania (`pipeline_failure_alert_sensor`).
 2. **Przyrostowe uruchomienie nowej paczki danych (`bronze_to_silver_job`):** uruchomienie potoku z parametrami `offline_only: false` oraz zwiększoną liczbą sesji (`n_sessions: 14`). W logach przebiegu widoczne jest pominięcie 13 wcześniej pobranych sesji (`skipped`), pobranie wyłącznie 1 nowej sesji, przyrostowe doładowanie nowych plików do `bronze.trials` i `bronze.units`, przebudowa 8 tabel w schemacie `silver` oraz przejście 51/51 testów jakości dbt (*Asset Checks*).
 3. **Weryfikacja idempotentności:** ponowne uruchomienie potoku dla tej samej liczby sesji skutkuje pominięciem wszystkich załadowanych plików (`files_loaded = 0`) i niezmienioną liczbą rekordów w warstwie Bronze oraz Silver.
 4. **Weryfikacja rekordów w bazie DuckDB:** podgląd zawartości tabel w `data/warehouse.duckdb` – porównanie liczebności między `bronze.*` a `silver.*`, prezentacja wyizolowanych anomalii w `silver.quarantine_trials` (`response_after_feedback`) i `silver.quarantine_sessions` (`critical_wheel_qc`, `missing_trials_table; no_sorted_probes`) oraz przykładowych regionów w `silver.silver_regions` wzbogaconych o gęstość neuronów i udział neuronów hamujących z Blue Brain Cell Atlas.
